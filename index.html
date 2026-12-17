@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jejak Genetika - Media Pembelajaran IPA</title>
+
+<style>
+:root{
+  --navy:#172554;
+  --blue:#2563eb;
+  --purple:#8b5cf6;
+  --pink:#ec4899;
+  --cyan:#38bdf8;
+  --green:#059669;
+  --bg:#eff6ff;
+  --text:#24324b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#dbeafe,#ede9fe);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.app{
+  width:min(1200px,97vw);
+  height:min(700px,95vh);
+  background:white;
+  border-radius:22px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 15px 50px #17255430;
+}
+header{
+  height:58px;
+  background:var(--navy);
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 24px;
+  flex-shrink:0;
+}
+.brand{font-size:18px;font-weight:bold}
+.header-actions{display:flex;gap:8px}
+button{font-family:inherit}
+.small-btn{
+  background:#ffffff20;
+  border:1px solid #ffffff55;
+  color:white;
+  padding:8px 13px;
+  border-radius:20px;
+  cursor:pointer;
+}
+.progress{height:5px;background:#dbeafe}
+.progress-fill{
+  height:100%;width:0;
+  background:linear-gradient(90deg,#38bdf8,#a78bfa);
+  transition:.4s;
+}
+main{flex:1;position:relative;overflow:hidden}
+.slide{
+  display:none;
+  height:100%;
+  overflow-y:auto;
+  padding:27px 38px;
+  animation:appear .35s ease;
+}
+.slide.active{display:block}
+@keyframes appear{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+h1{font-size:39px;color:var(--navy);margin-bottom:12px}
+h2{font-size:27px;color:var(--navy);margin-bottom:12px}
+h3{color:var(--navy);margin-bottom:8px}
+p{line-height:1.6;margin-bottom:10px}
+.subtitle{color:#64748b}
+.center{text-align:center}
+.hero{
+  min-height:100%;
+  border-radius:18px;
+  background:
+    radial-gradient(circle at 20% 20%,#bfdbfe,transparent 35%),
+    radial-gradient(circle at 80% 80%,#ddd6fe,transparent 35%);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:25px;
+}
+.hero p{max-width:700px;font-size:17px}
+.hero-icon{font-size:75px;animation:float 3s infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.btn{
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:11px;
+  padding:11px 19px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:4px;
+  transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn.secondary{background:#e0e7ff;color:#263c80}
+.btn.purple{background:var(--purple)}
+.btn.green{background:var(--green)}
+.btn.pink{background:#db2777}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.card{
+  background:#f8faff;
+  border:1px solid #dbeafe;
+  border-radius:15px;
+  padding:16px;
+}
+.clickable{cursor:pointer;transition:.2s}
+.clickable:hover{
+  transform:translateY(-3px);
+  border-color:#818cf8;
+  box-shadow:0 7px 20px #64748b20;
+}
+.card-icon{font-size:35px;margin-bottom:8px}
+.info-box{
+  background:#eff6ff;
+  border-left:4px solid var(--blue);
+  border-radius:10px;
+  padding:14px;
+  margin:12px 0;
+  line-height:1.6;
+}
+.two-col{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  align-items:center;
+}
+.visual{
+  min-height:245px;
+  border-radius:17px;
+  background:linear-gradient(135deg,#eff6ff,#f5f3ff);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  overflow:hidden;
+  position:relative;
+}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.tab{
+  background:white;
+  border:1px solid #c7d2fe;
+  color:#334155;
+  padding:9px 15px;
+  border-radius:10px;
+  cursor:pointer;
+}
+.tab.active{background:var(--blue);color:white}
+footer{
+  height:58px;
+  flex-shrink:0;
+  border-top:1px solid #e2e8f0;
+  background:#f8fafc;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 22px;
+}
+.page-number{font-size:13px;color:#64748b}
+.dots{display:flex;gap:5px;margin-top:5px}
+.dot{width:7px;height:7px;border-radius:50%;background:#cbd5e1;cursor:pointer}
+.dot.active{width:19px;border-radius:8px;background:var(--blue)}
+.question{
+  background:#f8fafc;
+  border:1px solid #e2e8f0;
+  padding:15px;
+  border-radius:13px;
+  margin:12px 0;
+}
+.answer{
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:10px;
+  margin:6px 0;
+  border:1px solid #cbd5e1;
+  border-radius:9px;
+  background:white;
+  cursor:pointer;
+}
+.answer:hover{background:#eff6ff}
+.feedback{font-weight:bold;margin-top:9px;min-height:22px}
+.small-note{font-size:12px;color:#64748b}
+
+/* DNA */
+.dna{width:130px;height:210px;position:relative}
+.dna-strand{
+  position:absolute;left:50%;top:0;
+  width:5px;height:100%;
+  border-radius:8px;
+}
+.dna-strand.a{background:#2563eb;animation:strandA 3s linear infinite}
+.dna-strand.b{background:#ec4899;animation:strandB 3s linear infinite}
+@keyframes strandA{
+  0%,100%{transform:translateX(-24px)}
+  50%{transform:translateX(24px)}
+}
+@keyframes strandB{
+  0%,100%{transform:translateX(24px)}
+  50%{transform:translateX(-24px)}
+}
+.rung{
+  position:absolute;left:50%;height:5px;width:48px;
+  border-radius:8px;background:#38bdf8;
+  transform:translateX(-50%);
+  animation:rung 3s ease-in-out infinite;
+}
+.rung:nth-child(even){background:#c084fc}
+@keyframes rung{
+  0%,100%{width:48px}
+  50%{width:9px}
+}
+
+/* Kromosom */
+.chromosome{
+  width:110px;height:190px;position:relative;
+  animation:chromosomeMove 3s ease-in-out infinite;
+}
+.chromosome:before,.chromosome:after{
+  content:"";position:absolute;top:0;left:25px;
+  width:28px;height:190px;border-radius:50%;
+  background:linear-gradient(90deg,#7c3aed,#c4b5fd);
+  transform:rotate(-25deg);
+}
+.chromosome:after{
+  left:55px;
+  background:linear-gradient(90deg,#2563eb,#93c5fd);
+  transform:rotate(25deg);
+}
+@keyframes chromosomeMove{
+  50%{transform:rotate(8deg) scale(1.06)}
+}
+
+/* Sel */
+.cell{
+  width:190px;height:165px;border-radius:50%;
+  background:#bfdbfe;border:7px solid #60a5fa;
+  position:relative;animation:cellPulse 3s infinite;
+}
+.nucleus{
+  width:67px;height:67px;border-radius:50%;
+  background:#8b5cf6;position:absolute;top:42px;left:55px;
+  box-shadow:0 0 0 10px #a78bfa55;
+  display:grid;place-items:center;color:white;font-size:22px;
+}
+@keyframes cellPulse{50%{transform:scale(1.06)}}
+
+/* Gen */
+.gene-visual{position:relative;width:200px;height:150px}
+.gene-rail{
+  position:absolute;left:10px;right:10px;top:70px;
+  height:8px;border-radius:10px;background:#93c5fd;
+}
+.gene-section{
+  position:absolute;left:65px;top:48px;width:70px;height:52px;
+  background:#ec4899;border:4px solid #be185d;
+  border-radius:10px;animation:genePulse 1.5s infinite alternate;
+}
+.gene-label{
+  position:absolute;left:75px;top:15px;
+  color:#be185d;font-weight:bold;
+}
+@keyframes genePulse{
+  to{transform:scale(1.15);box-shadow:0 0 20px #ec4899}
+}
+
+/* Alur konsep */
+.flow-arrow{font-size:35px;color:#64748b;animation:arrow 1.5s infinite}
+@keyframes arrow{50%{transform:translateY(7px)}}
+.zoom-label{position:absolute;bottom:12px;font-size:12px;color:#64748b}
+
+/* Sel darah */
+.blood-cell{
+  width:65px;height:48px;border-radius:50%;
+  background:#ef4444;border:7px solid #fca5a5;
+  box-shadow:inset 0 0 10px #991b1b;
+  animation:float 2s infinite;
+}
+
+/* Overlay */
+.overlay{
+  position:fixed;inset:0;
+  background:#0f172acc;
+  display:none;
+  justify-content:center;align-items:center;
+  z-index:20;padding:20px;
+}
+.overlay.show{display:flex}
+.modal{
+  width:min(850px,95vw);
+  max-height:90vh;overflow-y:auto;
+  background:white;border-radius:20px;padding:25px;
+  animation:appear .25s ease;
+}
+.modal-header{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;margin-bottom:15px;
+}
+.close{
+  border:0;background:#fee2e2;color:#991b1b;
+  width:35px;height:35px;border-radius:50%;
+  font-size:20px;cursor:pointer;
+}
+.modal-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:20px}
+.family-tree{display:flex;flex-direction:column;align-items:center;gap:17px}
+.family-row{display:flex;gap:25px}
+.person{
+  width:48px;height:48px;border:3px solid #64748b;
+  display:grid;place-items:center;font-size:21px;
+}
+.person.male{border-radius:5px}
+.person.female{border-radius:50%}
+.person.affected{background:#fecaca;border-color:#dc2626}
+.legend{font-size:12px;line-height:1.8;margin-top:10px}
+.parent-row{display:flex;justify-content:center;gap:25px;align-items:center}
+.parent-card{text-align:center}
+.gamete{
+  border:2px solid #93c5fd;background:#eff6ff;
+  padding:9px 13px;border-radius:10px;font-weight:bold;
+}
+.punnett{
+  border-collapse:collapse;margin:15px auto;
+  font-size:20px;text-align:center;
+}
+.punnett td,.punnett th{
+  border:2px solid #93c5fd;padding:13px 22px;
+  min-width:65px;
+}
+.punnett th{background:#dbeafe}
+.punnett td{background:#f8fafc}
+.punnett td.result{background:#ede9fe;font-weight:bold}
+footer button{white-space:nowrap}
+
+/* EVALUASI SISWA DAN RUANG GURU */
+.form-field{display:flex;flex-direction:column;gap:6px;margin:10px 0;text-align:left}
+.form-field label{font-weight:bold;color:#1e3a8a;font-size:14px}
+.form-field input,.form-field select{
+  width:100%;padding:11px 12px;border:1px solid #cbd5e1;
+  border-radius:9px;font:inherit;background:white
+}
+#quizContent[hidden]{display:none!important}
+.teacher-overlay{
+  position:fixed;inset:0;background:#0f172acc;display:none;
+  align-items:center;justify-content:center;padding:18px;z-index:40
+}
+.teacher-overlay.show{display:flex}
+.teacher-panel{
+  width:min(1000px,96vw);max-height:92vh;overflow:auto;
+  background:#fff;border-radius:18px;padding:22px;
+  box-shadow:0 20px 60px #02061755
+}
+.teacher-top{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;margin-bottom:14px
+}
+.teacher-table-wrap{overflow:auto;margin-top:14px}
+.teacher-table{width:100%;border-collapse:collapse;min-width:620px;font-size:14px}
+.teacher-table th,.teacher-table td{
+  padding:10px;border-bottom:1px solid #e2e8f0;text-align:left
+}
+.teacher-table th{background:#eff6ff;color:#1e3a8a}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat-card{
+  background:#eff6ff;border:1px solid #dbeafe;
+  padding:15px;border-radius:12px;text-align:center
+}
+.stat-card strong{display:block;font-size:28px;color:#1d4ed8}
+[hidden]{display:none!important}
+@media(max-width:700px){
+  .app{height:100vh;width:100vw;border-radius:0}
+  .slide{padding:20px}
+  .grid,.grid.three,.two-col,.modal-grid{grid-template-columns:1fr}
+  h1{font-size:30px}
+  h2{font-size:23px}
+  footer{padding:0 10px}
+  .stats-grid{grid-template-columns:1fr}
+}
+
+/* STRUK PENGUMPULAN ROOM GURU */
+.receipt-card{background:#fff;border:1px solid #dbeafe;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 6px 18px #0f172a0d;border-left:5px solid #2563eb;color:#1e293b}
+.receipt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
+.receipt-status{background:#dcfce7;color:#166534;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:700}
+.receipt-brand{text-align:center;font-size:21px;font-weight:800;color:#1e3a8a;margin-top:17px;letter-spacing:1px}
+.receipt-subtitle,.receipt-id,.receipt-center,.receipt-thanks{text-align:center;color:#64748b;font-size:12px}
+.receipt-id{margin-top:5px}
+.receipt-divider{border-top:1px dashed #cbd5e1;margin:14px 0}
+.receipt-card h4{margin:8px 0;color:#1e3a8a}
+.receipt-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:13px}
+.receipt-row span{color:#64748b}
+.receipt-score-label{text-align:center;font-size:11px;color:#64748b;font-weight:700;letter-spacing:1px}
+.receipt-score{text-align:center;color:#047857;font-size:42px;font-weight:800;line-height:1.3}
+.receipt-score small{font-size:16px;color:#64748b}
+.receipt-details{margin-top:16px;background:#f8fafc;padding:12px;border-radius:10px}
+.receipt-details summary{cursor:pointer;font-weight:700;color:#1e40af}
+.receipt-answer{padding:10px 0;border-bottom:1px solid #e2e8f0;font-size:13px}
+.receipt-answer p{margin:5px 0}
+.receipt-thanks{margin-top:16px;font-weight:700;letter-spacing:2px}
+.teacher-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}
+.teacher-stat{background:#eff6ff;border:1px solid #dbeafe;padding:15px;border-radius:12px;text-align:center}
+.teacher-stat strong{display:block;font-size:28px;color:#1d4ed8}
+.teacher-stat span{font-size:12px;color:#475569}
+@media(max-width:600px){.teacher-stat-grid{grid-template-columns:1fr}.receipt-row{font-size:12px}}
+</style>
+<body>
+<div class="app">
+
+<header>
+  <div class="brand">🧬 JEJAK GENETIKA</div>
+  <div class="header-actions">
+    <button class="small-btn" id="soundButton" onclick="toggleSound()">🔊 Suara</button>
+    <button class="small-btn" onclick="openTeacherLogin()">🔐 Ruang Guru</button>
+    <button class="small-btn" onclick="goTo(1)">▦ Menu Room</button>
+    <button class="small-btn" onclick="goTo(0)">⌂ Awal</button>
+  </div>
+</header>
+
+<div class="progress"><div class="progress-fill" id="progress"></div></div>
+
+<main>
+
+<!-- 1 -->
+<section class="slide active">
+  <div class="hero">
+    <div class="hero-icon">🧬</div>
+    <p class="subtitle">MEDIA PEMBELAJARAN INTERAKTIF IPA SMP</p>
+    <h1>JEJAK GENETIKA</h1>
+    <h2>Penyakit dan Kelainan Genetik Manusia</h2>
+    <p>Mari menjelajahi informasi genetik dalam tubuh manusia, mengenal beberapa kondisi genetik, dan memahami bagaimana informasi genetik dapat diwariskan.</p>
+    <button class="btn" onclick="next()">Mulai Pembelajaran →</button>
+  </div>
+</section>
+
+<!-- MENU ROOM -->
+<section class="slide" id="roomMenu">
+  <div class="center" style="margin-bottom:20px">
+    <p class="subtitle">PILIH RUANGAN PEMBELAJARAN</p>
+    <h1 style="font-size:32px">Mau Menjelajah ke Mana?</h1>
+    <p>Semua kegiatan tersedia dalam satu website. Pilih room sesuai kegiatanmu.</p>
+  </div>
+  <div class="grid three">
+    <div class="card clickable" onclick="enterRoom('belajar')" style="min-height:210px">
+      <div class="card-icon">📚</div><h2>Room Belajar</h2>
+      <p>Pelajari materi genetika, DNA, gen, kromosom, kelainan genetik, pewarisan, diagnosis, dan konseling.</p>
+      <button class="btn">Masuk Room Belajar →</button>
+    </div>
+    <div class="card clickable" onclick="enterRoom('permainan')" style="min-height:210px">
+      <div class="card-icon">🎮</div><h2>Room Permainan</h2>
+      <p>Uji pemahaman melalui misi detektif dan permainan edukasi genetika.</p>
+      <button class="btn purple">Masuk Room Permainan →</button>
+    </div>
+    <div class="card clickable" onclick="enterRoom('evaluasi')" style="min-height:210px">
+      <div class="card-icon">📝</div><h2>Room Evaluasi</h2>
+      <p>Isi identitas, kerjakan soal, dan lihat hasil evaluasi setelah mengumpulkan jawaban.</p>
+      <button class="btn green">Masuk Room Evaluasi →</button>
+    </div>
+  </div>
+  <div class="info-box" style="margin-top:18px">🔐 <b>Room Guru</b> dapat dibuka melalui tombol “Ruang Guru” di bagian atas. Room ini khusus guru dan dilindungi dengan login.</div>
+</section>
+
+<!-- 2 GAME -->
+<section class="slide">
+  <h2>🔎 Misi Detektif Genetika</h2>
+  <p class="subtitle">Selesaikan tantangan singkat sebelum memasuki dunia genetika!</p>
+  <div class="visual">
+    <div class="center">
+      <div style="font-size:65px">🕵️‍♀️ 🧬 🔍</div>
+      <h2>Misi Dimulai!</h2>
+      <p>Temukan istilah yang sesuai dengan petunjuk.</p>
+    </div>
+  </div>
+  <div id="openingGame"></div>
+  <button class="btn" onclick="next()">Lanjutkan Pembelajaran →</button>
+</section>
+
+<!-- 3 PENGANTAR -->
+<section class="slide">
+  <h2>Mengenal Genetika</h2>
+  <p>Genetika merupakan cabang ilmu biologi yang mempelajari gen, pewarisan sifat, dan variasi makhluk hidup.</p>
+  <p>Informasi genetik berperan dalam berbagai proses kehidupan. Perbedaan atau perubahan pada materi genetik tertentu dapat berkaitan dengan kondisi kesehatan seseorang.</p>
+  <div class="grid three">
+    <div class="card"><div class="card-icon">🧬</div><h3>Materi genetik</h3><p>Mengenal DNA, gen, dan kromosom.</p></div>
+    <div class="card"><div class="card-icon">👨‍👩‍👧</div><h3>Pewarisan</h3><p>Memahami bagaimana informasi genetik diwariskan.</p></div>
+    <div class="card"><div class="card-icon">🔬</div><h3>Kondisi genetik</h3><p>Mengenal contoh kondisi genetik dan pemeriksaannya.</p></div>
+  </div>
+</section>
+
+<!-- 4 DNA GEN KROMOSOM -->
+<section class="slide">
+  <h2>1. Mengenal DNA, Gen, dan Kromosom</h2>
+  <p>Pilih salah satu tombol untuk melihat animasi dan penjelasannya.</p>
+  <div class="tabs">
+    <button class="tab active" onclick="showConcept('dna',this)">DNA</button>
+    <button class="tab" onclick="showConcept('gen',this)">Gen</button>
+    <button class="tab" onclick="showConcept('krom',this)">Kromosom</button>
+  </div>
+  <div class="two-col">
+    <div class="visual" id="conceptVisual"></div>
+    <div><h2 id="conceptTitle">DNA</h2><p id="conceptText"></p><div class="info-box" id="conceptInfo"></div></div>
+  </div>
+</section>
+
+<!-- 5 HUBUNGAN -->
+<section class="slide">
+  <h2>2. Bagaimana Sel, Kromosom, DNA, dan Gen Berhubungan?</h2>
+  <p>Ikuti perjalanan berikut. Setiap tahap memperlihatkan bagian yang sedang diperbesar.</p>
+  <div class="tabs" id="flowTabs">
+    <button class="tab active" onclick="showFlow(0,this)">1. Sel</button>
+    <button class="tab" onclick="showFlow(1,this)">2. Inti sel</button>
+    <button class="tab" onclick="showFlow(2,this)">3. Kromosom</button>
+    <button class="tab" onclick="showFlow(3,this)">4. DNA</button>
+    <button class="tab" onclick="showFlow(4,this)">5. Gen</button>
+    <button class="tab" onclick="showFlow(5,this)">6. Perubahan</button>
+  </div>
+  <div class="two-col">
+    <div class="visual" id="flowVisual"></div>
+    <div><h2 id="flowTitle"></h2><p id="flowText"></p><div class="info-box" id="flowInfo"></div>
+      <div style="margin-top:12px">
+        <button class="btn secondary" onclick="moveFlow(-1)">← Sebelumnya</button>
+        <button class="btn" onclick="moveFlow(1)">Tahap Berikutnya →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 KONDISI -->
+<section class="slide">
+  <h2>3. Contoh Penyakit dan Kelainan Genetik</h2>
+  <p>Setiap kondisi memiliki karakteristik dan penyebab yang berbeda. Pilih kartu untuk mempelajarinya.</p>
+  <div class="grid">
+    <div class="card clickable" onclick="openCondition('buta')"><div class="card-icon">👁️</div><h3>Buta Warna</h3><p>Kesulitan membedakan warna tertentu.</p><button class="btn secondary">Pelajari →</button></div>
+    <div class="card clickable" onclick="openCondition('hemo')"><div class="card-icon">🩸</div><h3>Hemofilia</h3><p>Gangguan proses pembekuan darah.</p><button class="btn secondary">Pelajari →</button></div>
+    <div class="card clickable" onclick="openCondition('tala')"><div class="card-icon">🔴</div><h3>Talasemia</h3><p>Gangguan pembentukan hemoglobin.</p><button class="btn secondary">Pelajari →</button></div>
+    <div class="card clickable" onclick="openCondition('down')"><div class="card-icon">🧬</div><h3>Sindrom Down</h3><p>Kondisi genetik yang berkaitan dengan kromosom 21.</p><button class="btn secondary">Pelajari →</button></div>
+  </div>
+</section>
+
+<!-- 7 POLA PEWARISAN -->
+<section class="slide">
+  <h2>4. Bagaimana Informasi Genetik Diwariskan?</h2>
+  <p>Informasi genetik dapat diturunkan dari orang tua kepada anak melalui sel kelamin.</p>
+  <div class="visual"><div class="center"><div style="font-size:48px">👨‍👩‍👧</div><div class="flow-arrow">↓</div><div style="font-size:40px">🧬 + 🧬</div><div class="flow-arrow">↓</div><div style="font-size:48px">👶</div><p>Informasi genetik dari ayah dan ibu bergabung.</p></div></div>
+  <div class="grid three">
+    <div class="card"><h3>Pewarisan dominan</h3><p>Pada contoh sederhana, satu alel dominan dapat memengaruhi munculnya suatu sifat.</p></div>
+    <div class="card"><h3>Pewarisan resesif</h3><p>Pada contoh resesif sederhana, sifat muncul ketika seseorang memiliki dua alel resesif.</p></div>
+    <div class="card"><h3>Terpaut kromosom X</h3><p>Pewarisan sifat berkaitan dengan gen yang berada pada kromosom X.</p></div>
+  </div>
+  <div class="info-box">Penting: tidak semua kondisi genetik diwariskan dengan cara yang sama. Ada kondisi yang terjadi akibat perubahan kromosom atau perubahan gen yang muncul secara spontan.</div>
+</section>
+
+<!-- 8 SIMULASI -->
+<section class="slide">
+  <h2>5. Simulasi Persilangan Genetik</h2>
+  <p>Sekarang kamu bisa mengubah kombinasi alel kedua orang tua dan melihat hasilnya.</p>
+  <div class="grid">
+    <div class="card"><h3>Genotipe orang tua 1</h3><select id="parent1" onchange="calculateCross()"><option value="AA">AA</option><option value="Aa" selected>Aa</option><option value="aa">aa</option></select></div>
+    <div class="card"><h3>Genotipe orang tua 2</h3><select id="parent2" onchange="calculateCross()"><option value="AA">AA</option><option value="Aa" selected>Aa</option><option value="aa">aa</option></select></div>
+  </div>
+  <div class="info-box"><b>Ingat:</b> huruf besar (A) merupakan contoh alel dominan, sedangkan huruf kecil (a) merupakan contoh alel resesif.</div>
+  <div class="visual" style="display:block;text-align:center">
+    <div class="parent-row"><div class="parent-card"><div style="font-size:35px">👨</div><b id="p1label">Aa</b></div><div style="font-size:25px">×</div><div class="parent-card"><div style="font-size:35px">👩</div><b id="p2label">Aa</b></div></div>
+    <div class="flow-arrow">↓</div><div id="crossTable"></div><div id="crossResult"></div>
+  </div>
+  <p class="small-note">Simulasi ini menggunakan contoh satu gen dengan dua alel. Ini adalah model pembelajaran sederhana, bukan prediksi untuk semua penyakit genetik.</p>
+</section>
+
+<!-- 9 PAHAMI -->
+<section class="slide">
+  <h2>6. Coba Pahami!</h2>
+  <p>Gunakan hasil simulasi sebelumnya untuk menjawab pertanyaan berikut.</p>
+  <div class="question">
+    <h3>Jika kedua orang tua memiliki genotipe Aa, kombinasi aa memiliki kemungkinan...</h3>
+    <button class="answer" onclick="checkAnswer(this,false)">A. 0%</button>
+    <button class="answer" onclick="checkAnswer(this,true)">B. 25%</button>
+    <button class="answer" onclick="checkAnswer(this,false)">C. 50%</button>
+    <button class="answer" onclick="checkAnswer(this,false)">D. 100%</button>
+    <div class="feedback"></div>
+  </div>
+  <div class="info-box">
+    Cara menghitungnya: ada empat kotak kemungkinan pada persilangan Aa × Aa. Hanya satu kotak menghasilkan aa. Jadi kemungkinan aa adalah 1 dari 4 atau 25%.
+  </div>
+</section>
+
+<!-- 10 DIAGNOSIS -->
+<section class="slide">
+  <h2>7. Bagaimana Kondisi Genetik Diketahui?</h2>
+  <p>Tenaga kesehatan dapat menggunakan beberapa pemeriksaan untuk membantu memahami suatu kondisi genetik.</p>
+  <div class="grid">
+    <div class="card clickable" onclick="openDiagnosis('riwayat')">
+      <div class="card-icon">👨‍👩‍👧</div>
+      <h3>Riwayat Keluarga</h3>
+      <p>Mengumpulkan informasi kesehatan anggota keluarga.</p>
+      <button class="btn secondary">Lihat informasi →</button>
+    </div>
+    <div class="card clickable" onclick="openDiagnosis('fisik')">
+      <div class="card-icon">🩺</div>
+      <h3>Pemeriksaan Fisik</h3>
+      <p>Mengamati tanda dan karakteristik fisik.</p>
+      <button class="btn secondary">Lihat informasi →</button>
+    </div>
+    <div class="card clickable" onclick="openDiagnosis('darah')">
+      <div class="card-icon">🩸</div>
+      <h3>Tes Darah</h3>
+      <p>Memeriksa komponen dan kondisi darah.</p>
+      <button class="btn secondary">Lihat informasi →</button>
+    </div>
+    <div class="card clickable" onclick="openDiagnosis('genetik')">
+      <div class="card-icon">🔬</div>
+      <h3>Tes Genetik</h3>
+      <p>Menganalisis DNA atau kromosom.</p>
+      <button class="btn secondary">Lihat informasi →</button>
+    </div>
+  </div>
+</section>
+
+<!-- 11 KONSELING -->
+<section class="slide">
+  <h2>8. Mengapa Konseling Genetik Diperlukan?</h2>
+  <p>Konseling genetik membantu individu atau keluarga memahami informasi tentang kondisi genetik dengan bantuan tenaga profesional.</p>
+  <div class="visual">
+    <div class="center">
+      <div style="font-size:55px">👨‍👩‍👧‍👦</div>
+      <div class="flow-arrow">↕</div>
+      <div style="font-size:55px">🧑‍⚕️</div>
+      <p>Keluarga berdiskusi dengan konselor genetik.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>1. Berbagi informasi</h3><p>Keluarga menyampaikan riwayat kesehatan yang relevan.</p></div>
+    <div class="card"><h3>2. Memahami kondisi</h3><p>Konselor menjelaskan informasi genetik dan kemungkinan pola pewarisan.</p></div>
+    <div class="card"><h3>3. Memahami pilihan</h3><p>Keluarga mendapat penjelasan mengenai pemeriksaan yang mungkin diperlukan.</p></div>
+    <div class="card"><h3>4. Mendapat dukungan</h3><p>Keluarga dapat mempertimbangkan keputusan berdasarkan informasi yang benar.</p></div>
+  </div>
+</section>
+
+<!-- 12 GAME -->
+<section class="slide">
+  <h2>🎮 Game: Uji Pemahaman</h2>
+  <p>Pilih jawaban yang tepat untuk setiap pertanyaan.</p>
+  <div id="matchingGame"></div>
+</section>
+
+<!-- 13 EVALUASI -->
+<section class="slide">
+  <h2>📝 Evaluasi Pembelajaran</h2>
+  <p>Isi identitas terlebih dahulu. Setelah itu, kerjakan seluruh soal secara mandiri.</p>
+  <div class="card" id="studentIdentity">
+    <h3>Identitas Peserta Didik</h3>
+    <div class="form-field"><label for="studentName">Nama lengkap</label><input id="studentName" type="text" maxlength="80" placeholder="Masukkan nama lengkap" autocomplete="name"></div>
+    <div class="grid">
+      <div class="form-field"><label for="studentNumber">Nomor absen</label><input id="studentNumber" type="number" min="1" max="60" placeholder="Contoh: 12"></div>
+      <div class="form-field"><label for="studentClass">Kelas</label><input id="studentClass" type="text" maxlength="30" placeholder="Contoh: IX A"></div>
+    </div>
+    <button class="btn" onclick="startStudentQuiz()">Mulai Evaluasi →</button>
+    <p class="small-note">Identitas digunakan untuk mencatat hasil evaluasi pembelajaran.</p>
+  </div>
+  <div id="quizContent" hidden>
+    <div class="info-box" id="studentGreeting"></div>
+    <div id="quizArea"></div>
+    <button class="btn" id="submitQuizButton" onclick="submitQuiz()">Kumpulkan Jawaban</button>
+    <div class="info-box" id="quizResult">Pilih satu jawaban pada setiap soal.</div>
+  </div>
+</section>
+
+<!-- 14 RANGKUMAN -->
+<section class="slide">
+  <h2>Rangkuman Pembelajaran</h2>
+  <div class="grid">
+    <div class="card"><h3>DNA</h3><p>Molekul yang menyimpan informasi genetik.</p></div>
+    <div class="card"><h3>Gen</h3><p>Bagian DNA yang membawa informasi tertentu.</p></div>
+    <div class="card"><h3>Kromosom</h3><p>Struktur yang tersusun atas DNA dan protein.</p></div>
+    <div class="card"><h3>Pewarisan</h3><p>Informasi genetik dapat diturunkan melalui sel kelamin.</p></div>
+    <div class="card"><h3>Diagnosis</h3><p>Pemeriksaan dilakukan oleh tenaga kesehatan.</p></div>
+    <div class="card"><h3>Konseling</h3><p>Membantu memahami kondisi dan memperoleh dukungan.</p></div>
+  </div>
+</section>
+
+<!-- 15 REFLEKSI -->
+<section class="slide">
+  <h2>Refleksi Pembelajaran</h2>
+  <p>Setelah mempelajari materi ini, coba pikirkan pertanyaan berikut.</p>
+  <div class="question">
+    <h3>Hal baru apa yang kamu pahami tentang genetika?</h3>
+    <textarea id="reflection" rows="4" style="width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px" placeholder="Tuliskan pemahamanmu di sini..."></textarea>
+  </div>
+  <div class="info-box">Ingat, setiap orang memiliki karakteristik yang berbeda. Kondisi genetik bukan alasan untuk membeda-bedakan atau merendahkan seseorang.</div>
+</section>
+
+<!-- 16 PENUTUP -->
+<section class="slide">
+  <div class="hero">
+    <div class="hero-icon">🌟</div>
+    <h1>Hebat! Kamu Telah Menjelajah Genetika</h1>
+    <p>Kamu telah mengenal DNA, gen, kromosom, kondisi genetik, pola pewarisan, diagnosis, dan konseling genetik.</p>
+    <h2>Terus Belajar dan Hargai Setiap Perbedaan!</h2>
+    <button class="btn" onclick="goTo(0)">Kembali ke Awal ↺</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <button class="btn secondary" onclick="prev()">← Sebelumnya</button>
+  <div class="center">
+    <div class="page-number" id="pageNumber">Halaman 1 dari 17</div>
+    <div class="dots" id="dots"></div>
+  </div>
+  <button class="btn" onclick="next()">Selanjutnya →</button>
+</footer>
+</div>
+
+<!-- JENDELA DETAIL -->
+<div class="overlay" id="overlay" onclick="outsideClose(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">Informasi</h2>
+      <button class="close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-grid">
+      <div class="visual" id="modalVisual"></div>
+      <div>
+        <h3 id="modalSubtitle"></h3>
+        <p id="modalText"></p>
+        <div class="info-box" id="modalInfo"></div>
+      </div>
+    </div>
+    <div style="text-align:right;margin-top:15px">
+      <button class="btn" onclick="closeModal()">Mengerti</button>
+    </div>
+  </div>
+</div>
+
+<!-- RUANG GURU -->
+<div class="teacher-overlay" id="teacherOverlay" onclick="teacherOutsideClose(event)">
+  <div class="teacher-panel">
+    <div class="teacher-top">
+      <div><h2>🔐 Ruang Guru</h2><p class="small-note">Pantau hasil evaluasi peserta didik.</p></div>
+      <button class="close" onclick="closeTeacherRoom()">×</button>
+    </div>
+    <div id="teacherLoginBox">
+      <div class="info-box">Masukkan kata sandi khusus guru untuk melihat rekap nilai siswa.</div>
+      <div class="form-field"><label for="teacherPassword">Kata sandi guru</label><input id="teacherPassword" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password"></div>
+      <button class="btn" onclick="teacherLogin()">Masuk ke Ruang Guru</button>
+      <div class="feedback" id="teacherLoginFeedback"></div>
+    </div>
+    <div id="teacherDashboard" hidden>
+      <div class="teacher-top"><div><h3>Rekap Evaluasi</h3><span class="status-chip">Guru masuk</span></div><div><button class="btn secondary" onclick="loadTeacherResults()">↻ Perbarui</button><button class="btn pink" onclick="teacherLogout()">Keluar</button></div></div>
+      <div class="teacher-stat-grid">
+        <div class="teacher-stat"><strong id="totalSubmissions">0</strong><span>Jumlah pengumpulan</span></div>
+        <div class="teacher-stat"><strong id="averageScore">0</strong><span>Rata-rata nilai</span></div>
+        <div class="teacher-stat"><strong id="highestScore">0</strong><span>Nilai tertinggi</span></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <input id="teacherSearch" oninput="filterTeacherResults()" placeholder="Cari nama atau kelas..." style="padding:10px;border:1px solid #cbd5e1;border-radius:9px;flex:1;min-width:180px">
+        <button class="btn green" onclick="exportTeacherCSV()">⬇ Unduh CSV/Excel</button>
+      </div>
+      <div class="teacher-table-wrap" id="teacherResultsTable"><p class="small-note">Belum ada data yang dimuat.</p></div>
+      <p class="teacher-hint">Daftar ini menampilkan siswa yang sudah mengirimkan evaluasi. Untuk mengetahui siapa yang belum mengerjakan, guru perlu membandingkannya dengan daftar peserta didik di kelas.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* NAVIGASI ROOM */
+const slides=[...document.querySelectorAll(".slide")];
+let current=0;
+let soundOn=true;
+let activeRoom=null;
+
+const roomSlides={
+  belajar:[3,4,5,6,7,8,9,10,11,14,15,16],
+  permainan:[2,12],
+  evaluasi:[13]
+};
+const roomNames={belajar:"Room Belajar",permainan:"Room Permainan",evaluasi:"Room Evaluasi"};
+const dots=document.getElementById("dots");
+
+slides.forEach((s,i)=>{
+  const d=document.createElement("div");
+  d.className="dot";
+  d.title=`Halaman ${i+1}`;
+  d.onclick=()=>goTo(i);
+  dots.appendChild(d);
+});
+function roomForSlide(n){
+  for(const [room,arr] of Object.entries(roomSlides)){
+    if(arr.includes(n))return room;
+  }
+  return null;
+}
+
+function updatePage(){
+  slides.forEach((s,i)=>s.classList.toggle("active",i===current));
+  const room=roomForSlide(current);
+  const arr=room?roomSlides[room]:null;
+  let label=`Halaman ${current+1} dari ${slides.length}`;
+  let progress=(current+1)/slides.length*100;
+
+  if(arr){
+    const pos=arr.indexOf(current);
+    label=`${roomNames[room]} · ${pos+1} dari ${arr.length}`;
+    progress=(pos+1)/arr.length*100;
+  }else if(current===1){
+    label="Pilih Room Pembelajaran";
+    progress=0;
+  }
+
+  document.getElementById("pageNumber").textContent=label;
+  document.getElementById("progress").style.width=progress+"%";
+  document.querySelectorAll(".dot").forEach((d,i)=>d.classList.toggle("active",i===current));
+}
+
+function goTo(n){
+  current=Math.max(0,Math.min(n,slides.length-1));
+  activeRoom=roomForSlide(current);
+  updatePage();
+  playSound(500);
+}
+
+function enterRoom(room){
+  activeRoom=room;
+  const arr=roomSlides[room];
+  if(arr&&arr.length)goTo(arr[0]);
+}
+
+function next(){
+  if(current===0){goTo(1);return;}
+  if(current===1)return;
+
+  const room=roomForSlide(current);
+  const arr=room?roomSlides[room]:null;
+
+  if(arr){
+    const pos=arr.indexOf(current);
+    if(pos<arr.length-1)goTo(arr[pos+1]);
+    else goTo(1);
+  }else goTo(current+1);
+}
+
+function prev(){
+  if(current===0)return;
+  if(current===1){goTo(0);return;}
+
+  const room=roomForSlide(current);
+  const arr=room?roomSlides[room]:null;
+
+  if(arr){
+    const pos=arr.indexOf(current);
+    if(pos>0)goTo(arr[pos-1]);
+    else goTo(1);
+  }else goTo(current-1);
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight"&&
+    !document.getElementById("overlay").classList.contains("show")&&
+    !document.getElementById("teacherOverlay").classList.contains("show"))next();
+
+  if(e.key==="ArrowLeft"&&
+    !document.getElementById("overlay").classList.contains("show")&&
+    !document.getElementById("teacherOverlay").classList.contains("show"))prev();
+});
+
+updatePage();
+
+/* SUARA */
+let audioContext;
+
+function playSound(freq=500){
+  if(!soundOn)return;
+
+  try{
+    audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
+    const osc=audioContext.createOscillator();
+    const gain=audioContext.createGain();
+
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+    osc.frequency.value=freq;
+    osc.type="sine";
+
+    gain.gain.setValueAtTime(.045,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.13);
+
+    osc.start();
+    osc.stop(audioContext.currentTime+.13);
+  }catch(e){}
+}
+
+function toggleSound(){
+  soundOn=!soundOn;
+  document.getElementById("soundButton").textContent=
+    soundOn?"🔊 Suara":"🔇 Suara Mati";
+  if(soundOn)playSound(700);
+}
+
+/* VISUAL DNA */
+function dnaHTML(){
+  return `<div class="dna">
+    <div class="dna-strand a"></div>
+    <div class="dna-strand b"></div>
+    ${Array.from({length:13},(_,i)=>`
+      <div class="rung" style="top:${i*7.5}%;animation-delay:${i*.1}s"></div>
+    `).join("")}
+  </div>`;
+}
+
+function chromosomeHTML(){
+  return `<div class="chromosome"></div>`;
+}
+
+function cellHTML(){
+  return `<div class="cell"><div class="nucleus">●</div></div>`;
+}
+
+function geneHTML(){
+  return `<div class="gene-visual">
+    <div class="gene-label">GEN</div>
+    <div class="gene-rail"></div>
+    <div class="gene-section"></div>
+  </div>`;
+}
+
+/* GAME PEMANTIK */
+const openingQuestions=[
+  {
+    q:"Aku berbentuk heliks ganda dan menyimpan informasi genetik. Siapakah aku?",
+    a:["DNA","Sel darah","Jaringan"],c:0
+  },
+  {
+    q:"Aku merupakan bagian tertentu dari DNA. Siapakah aku?",
+    a:["Kromosom","Gen","Organ"],c:1
+  },
+  {
+    q:"Aku merupakan struktur yang tersusun atas DNA dan protein. Siapakah aku?",
+    a:["Kromosom","Hemoglobin","Membran"],c:0
+  }
+];
+
+let openingIndex=0,openingScore=0;
+
+function renderOpening(){
+  const q=openingQuestions[openingIndex];
+
+  document.getElementById("openingGame").innerHTML=`
+    <div class="question">
+      <h3>Tantangan ${openingIndex+1} dari ${openingQuestions.length}</h3>
+      <p>${q.q}</p>
+      ${q.a.map((a,i)=>`
+        <button class="answer" onclick="answerOpening(${i})">
+          ${String.fromCharCode(65+i)}. ${a}
+        </button>
+      `).join("")}
+      <div id="openingFeedback" class="feedback"></div>
+    </div>`;
+}
+
+function answerOpening(i){
+  const q=openingQuestions[openingIndex];
+  const f=document.getElementById("openingFeedback");
+
+  if(i===q.c){
+    openingScore++;
+    f.textContent="✓ Benar! Kamu menemukan petunjuknya.";
+    f.style.color="#059669";
+    playSound(800);
+  }else{
+    f.textContent="Belum tepat. Jawaban yang benar: "+q.a[q.c];
+    f.style.color="#dc2626";
+    playSound(250);
+  }
+
+  setTimeout(()=>{
+    openingIndex++;
+
+    if(openingIndex<openingQuestions.length){
+      renderOpening();
+    }else{
+      document.getElementById("openingGame").innerHTML=`
+        <div class="info-box">
+          <h3>Misi selesai!</h3>
+          Kamu menjawab benar ${openingScore} dari 3 tantangan.
+          Sekarang siap memulai pembelajaran genetika.
+        </div>`;
+    }
+  },1100);
+}
+
+renderOpening();
+
+/* DNA, GEN, KROMOSOM */
+const concepts={
+  dna:{
+    title:"DNA",
+    visual:dnaHTML(),
+    text:"DNA (Deoxyribonucleic Acid) merupakan molekul yang menyimpan informasi genetik. Struktur DNA berbentuk heliks ganda, seperti tangga yang berpilin.",
+    info:"DNA menyimpan instruksi yang digunakan sel untuk menjalankan berbagai fungsi kehidupan."
+  },
+  gen:{
+    title:"Gen",
+    visual:geneHTML(),
+    text:"Gen merupakan bagian tertentu dari DNA yang membawa informasi untuk menghasilkan produk fungsional, seperti protein atau RNA.",
+    info:"Satu molekul DNA memiliki banyak gen. Gen dapat memengaruhi berbagai karakteristik dan fungsi tubuh."
+  },
+  krom:{
+    title:"Kromosom",
+    visual:chromosomeHTML(),
+    text:"Kromosom merupakan struktur yang tersusun atas DNA dan protein. Struktur ini membantu mengemas DNA di dalam inti sel.",
+    info:"Sebagian besar sel tubuh manusia memiliki 46 kromosom atau 23 pasang."
+  }
+};
+
+function showConcept(type,btn){
+  document.querySelectorAll(".slide.active .tab").forEach(x=>x.classList.remove("active"));
+  btn.classList.add("active");
+
+  const c=concepts[type];
+
+  document.getElementById("conceptTitle").textContent=c.title;
+  document.getElementById("conceptVisual").innerHTML=c.visual;
+  document.getElementById("conceptText").textContent=c.text;
+  document.getElementById("conceptInfo").textContent=c.info;
+
+  playSound(650);
+}
+
+function initializeConcept(){
+  const c=concepts.dna;
+  document.getElementById("conceptVisual").innerHTML=c.visual;
+  document.getElementById("conceptText").textContent=c.text;
+  document.getElementById("conceptInfo").textContent=c.info;
+}
+
+initializeConcept();
+
+/* ALUR HUBUNGAN KONSEP */
+const flowData=[
+  {
+    title:"1. Sel",
+    visual:cellHTML(),
+    text:"Tubuh manusia tersusun atas banyak sel. Sel merupakan unit struktural dan fungsional terkecil makhluk hidup. Pada sebagian besar sel tubuh manusia terdapat inti sel.",
+    info:"Mulai dari satu sel, kita akan melihat bagian di dalamnya secara bertahap."
+  },
+  {
+    title:"2. Inti Sel",
+    visual:`<div style="text-align:center">
+      <div style="width:175px;height:175px;border:9px solid #60a5fa;background:#dbeafe;border-radius:50%;display:grid;place-items:center">
+        <div style="width:100px;height:100px;background:#8b5cf6;border-radius:50%;display:grid;place-items:center;color:white;font-size:35px;animation:float 2s infinite">●</div>
+      </div>
+      <p>Inti sel</p>
+    </div>`,
+    text:"Di dalam sel terdapat inti sel yang menyimpan sebagian besar informasi genetik dalam bentuk kromosom.",
+    info:"Sekarang kita memperbesar bagian inti sel untuk melihat kromosom di dalamnya."
+  },
+  {
+    title:"3. Kromosom",
+    visual:chromosomeHTML(),
+    text:"Di dalam inti sel, DNA tersusun bersama protein membentuk kromosom. Saat sel tidak membelah, DNA berada dalam bentuk kromatin yang lebih longgar.",
+    info:"Kromosom merupakan cara sel mengemas dan mengatur DNA agar dapat tersimpan dengan baik."
+  },
+  {
+    title:"4. DNA",
+    visual:dnaHTML(),
+    text:"Jika kromosom diperbesar, kita dapat memahami bahwa kromosom tersusun atas DNA dan protein. DNA memiliki bentuk heliks ganda.",
+    info:"DNA adalah molekul panjang yang menyimpan informasi genetik."
+  },
+  {
+    title:"5. Gen",
+    visual:geneHTML(),
+    text:"Jika bagian tertentu dari DNA diperbesar, kita akan menemukan gen. Gen merupakan segmen DNA yang membawa informasi tertentu.",
+    info:"Jadi, gen bukan struktur yang terpisah dari DNA. Gen merupakan bagian dari DNA."
+  },
+  {
+    title:"6. Perubahan Genetik",
+    visual:`<div class="center">
+      <div style="font-size:25px;letter-spacing:3px">A T G C A T G C</div>
+      <div class="flow-arrow">↓</div>
+      <div style="font-size:25px;letter-spacing:3px">
+        A T <span style="color:#dc2626;font-weight:bold">A</span> C A T G C
+      </div>
+      <p>Contoh perubahan urutan DNA</p>
+    </div>`,
+    text:"Perubahan pada urutan DNA disebut perubahan atau mutasi genetik. Perubahan tersebut dapat terjadi pada bagian DNA yang termasuk gen.",
+    info:"Perubahan DNA dapat berdampak berbeda-beda. Ada yang tidak menimbulkan dampak, ada yang memengaruhi fungsi, dan sebagian dapat berkaitan dengan kondisi genetik."
+  }
+];
+
+let flowIndex=0;
+
+function showFlow(i,btn){
+  flowIndex=i;
+  renderFlow();
+
+  document.querySelectorAll("#flowTabs .tab").forEach(x=>x.classList.remove("active"));
+  if(btn)btn.classList.add("active");
+}
+
+function renderFlow(){
+  const d=flowData[flowIndex];
+
+  document.getElementById("flowTitle").textContent=d.title;
+  document.getElementById("flowVisual").innerHTML=d.visual;
+  document.getElementById("flowText").textContent=d.text;
+  document.getElementById("flowInfo").textContent=d.info;
+
+  document.querySelectorAll("#flowTabs .tab").forEach((b,i)=>{
+    b.classList.toggle("active",i===flowIndex);
+  });
+}
+
+function moveFlow(step){
+  flowIndex=(flowIndex+step+flowData.length)%flowData.length;
+  renderFlow();
+  playSound(650);
+}
+
+renderFlow();
+
+/* MODAL */
+function openModal(title,subtitle,text,info,visual){
+  document.getElementById("modalTitle").textContent=title;
+  document.getElementById("modalSubtitle").textContent=subtitle;
+  document.getElementById("modalText").textContent=text;
+  document.getElementById("modalInfo").textContent=info;
+  document.getElementById("modalVisual").innerHTML=visual;
+  document.getElementById("overlay").classList.add("show");
+  playSound(700);
+}
+
+function closeModal(){
+  document.getElementById("overlay").classList.remove("show");
+  playSound(450);
+}
+
+function outsideClose(e){
+  if(e.target.id==="overlay")closeModal();
+}
+
+/* DETAIL KONDISI GENETIK */
+const conditionData={
+  buta:{
+    title:"Buta Warna",
+    subtitle:"Gangguan dalam membedakan warna tertentu",
+    visual:`<div class="center">
+      <div style="font-size:65px">👁️</div>
+      <div style="display:flex;gap:9px;justify-content:center;margin:12px">
+        <div style="width:45px;height:45px;border-radius:50%;background:#ef4444"></div>
+        <div style="width:45px;height:45px;border-radius:50%;background:#22c55e"></div>
+        <div style="width:45px;height:45px;border-radius:50%;background:#3b82f6"></div>
+      </div>
+      <p>Sel kerucut pada retina membantu mengenali warna.</p>
+    </div>`,
+    text:"Buta warna adalah kondisi ketika seseorang mengalami kesulitan membedakan warna tertentu. Kondisi yang sering dibahas adalah gangguan membedakan warna merah dan hijau. Di dalam retina terdapat sel kerucut yang membantu mata mengenali warna. Gangguan pada sistem penglihatan warna dapat menyebabkan perbedaan dalam mengenali warna.",
+    info:"Sebagian jenis buta warna merah-hijau berkaitan dengan gen pada kromosom X. Karakteristiknya dapat berupa kesulitan membedakan warna tertentu, bukan berarti seseorang selalu melihat dunia dalam warna hitam putih."
+  },
+  hemo:{
+    title:"Hemofilia",
+    subtitle:"Gangguan pada proses pembekuan darah",
+    visual:`<div class="center">
+      <div style="font-size:65px">🩸</div>
+      <div style="font-size:28px">🩹 → 🩸 → 🧱</div>
+      <p>Proses pembekuan darah membantu menghentikan perdarahan.</p>
+    </div>`,
+    text:"Hemofilia merupakan kondisi ketika darah mengalami kesulitan membeku karena kekurangan atau gangguan faktor pembekuan tertentu. Saat terjadi luka, tubuh membutuhkan rangkaian proses pembekuan agar perdarahan dapat berhenti. Pada hemofilia, proses tersebut tidak berjalan sebagaimana mestinya.",
+    info:"Karakteristiknya dapat berupa perdarahan yang berlangsung lebih lama dan mudah mengalami memar. Hemofilia A berkaitan dengan faktor VIII, sedangkan hemofilia B berkaitan dengan faktor IX. Keduanya umumnya diwariskan melalui pola terpaut kromosom X."
+  },
+  tala:{
+    title:"Talasemia",
+    subtitle:"Gangguan pembentukan hemoglobin",
+    visual:`<div class="center">
+      <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap">
+        <div class="blood-cell"></div><div class="blood-cell"></div>
+        <div class="blood-cell"></div><div class="blood-cell"></div>
+      </div>
+      <div style="font-size:35px;margin-top:15px">🫁 ← 🩸</div>
+      <p>Hemoglobin membantu mengangkut oksigen.</p>
+    </div>`,
+    text:"Talasemia merupakan kondisi genetik yang menyebabkan pembentukan rantai protein penyusun hemoglobin terganggu. Hemoglobin merupakan protein dalam sel darah merah yang berfungsi mengangkut oksigen ke seluruh tubuh. Jika pembentukan hemoglobin terganggu, seseorang dapat mengalami anemia.",
+    info:"Karakteristiknya dapat berupa mudah lelah, pucat, dan membutuhkan pemantauan kesehatan. Talasemia memiliki jenis alfa dan beta dengan tingkat keparahan yang berbeda. Banyak bentuk talasemia berat diwariskan secara autosomal resesif."
+  },
+  down:{
+    title:"Sindrom Down",
+    subtitle:"Kondisi genetik yang berkaitan dengan kromosom 21",
+    visual:`<div class="center">
+      <div style="font-size:50px">🧬</div>
+      <div style="display:flex;gap:10px;justify-content:center">
+        <div style="width:20px;height:75px;border-radius:15px;background:#3b82f6"></div>
+        <div style="width:20px;height:75px;border-radius:15px;background:#8b5cf6"></div>
+        <div style="width:20px;height:75px;border-radius:15px;background:#ec4899;animation:float 2s infinite"></div>
+      </div>
+      <p>Tiga salinan kromosom 21</p>
+    </div>`,
+    text:"Sindrom Down merupakan kondisi genetik yang umumnya terjadi karena terdapat tiga salinan kromosom nomor 21. Kondisi ini dikenal sebagai trisomi 21. Perbedaan jumlah kromosom tersebut dapat memengaruhi perkembangan fisik dan kemampuan belajar seseorang.",
+    info:"Karakteristik dan kebutuhan dukungan setiap individu berbeda-beda. Sebagian besar kasus terjadi secara spontan ketika pembentukan sel kelamin atau pada tahap awal perkembangan, bukan karena kesalahan orang tua. Individu dengan sindrom Down dapat belajar dan berkembang dengan dukungan yang sesuai."
+  }
+};
+
+function openCondition(key){
+  const d=conditionData[key];
+  openModal(d.title,d.subtitle,d.text,d.info,d.visual);
+}
+
+/* POLA PEWARISAN DAN SIMULASI */
+function gametes(genotype){
+  if(genotype==="AA")return ["A","A"];
+  if(genotype==="aa")return ["a","a"];
+  return ["A","a"];
+}
+
+function calculateCross(){
+  const p1=document.getElementById("parent1").value;
+  const p2=document.getElementById("parent2").value;
+  const g1=gametes(p1),g2=gametes(p2);
+  const results=[];
+
+  for(let i=0;i<2;i++){
+    for(let j=0;j<2;j++){
+      const pair=[g1[i],g2[j]];
+      pair.sort((a,b)=>a===b?0:(a==="A"?-1:1));
+      results.push(pair.join(""));
+    }
+  }
+
+  document.getElementById("p1label").textContent=p1;
+  document.getElementById("p2label").textContent=p2;
+
+  document.getElementById("crossTable").innerHTML=`
+    <table class="punnett">
+      <tr><th></th><th>${g2[0]}</th><th>${g2[1]}</th></tr>
+      <tr><th>${g1[0]}</th><td class="result">${results[0]}</td><td class="result">${results[1]}</td></tr>
+      <tr><th>${g1[1]}</th><td class="result">${results[2]}</td><td class="result">${results[3]}</td></tr>
+    </table>`;
+
+  const counts={AA:0,Aa:0,aa:0};
+  results.forEach(x=>counts[x]++);
+  const dominant=counts.AA+counts.Aa;
+
+  document.getElementById("crossResult").innerHTML=`
+    <div class="info-box" style="text-align:left">
+      <h3>Hasil kombinasi</h3>
+      <p>AA: ${counts.AA} dari 4 kemungkinan (${counts.AA*25}%).</p>
+      <p>Aa: ${counts.Aa} dari 4 kemungkinan (${counts.Aa*25}%).</p>
+      <p>aa: ${counts.aa} dari 4 kemungkinan (${counts.aa*25}%).</p>
+      <hr style="margin:10px 0;border:0;border-top:1px solid #bfdbfe">
+      <b>Mengapa hasilnya seperti ini?</b>
+      <p>Setiap orang tua menyumbangkan satu alel melalui sel kelamin. Alel dari kedua orang tua kemudian bergabung. Kombinasi yang terbentuk ditunjukkan dalam empat kotak persilangan.</p>
+      <p>Pada contoh ini, kemungkinan memiliki alel dominan (AA atau Aa) adalah ${dominant*25}%, sedangkan kemungkinan aa adalah ${counts.aa*25}%.</p>
+      <p class="small-note">Persentase merupakan peluang pada setiap kehamilan, bukan jaminan hasil untuk keluarga tertentu.</p>
+    </div>`;
+}
+
+calculateCross();
+
+/* JAWABAN CEK */
+function checkAnswer(btn,correct){
+  const f=btn.parentElement.querySelector(".feedback");
+
+  if(correct){
+    f.textContent="✓ Benar! Satu dari empat kotak menghasilkan aa, yaitu 25%.";
+    f.style.color="#059669";
+    playSound(800);
+  }else{
+    f.textContent="Belum tepat. Hitung jumlah kotak aa dari empat kotak.";
+    f.style.color="#dc2626";
+    playSound(250);
+  }
+}
+
+/* DIAGNOSIS */
+const diagnosisData={
+  riwayat:{
+    title:"Riwayat Keluarga",
+    subtitle:"Mengamati informasi kesehatan dalam keluarga",
+    visual:`<div>
+      <div class="family-tree">
+        <div class="family-row">
+          <div class="person male">□</div>
+          <div class="person female">○</div>
+        </div>
+        <div>│</div><div>↓</div>
+        <div class="family-row">
+          <div class="person male affected">■</div>
+          <div class="person female">○</div>
+          <div class="person male">□</div>
+        </div>
+      </div>
+      <div class="legend">
+        □ Laki-laki<br>○ Perempuan<br>
+        ■ Anggota keluarga dengan kondisi tertentu
+      </div>
+    </div>`,
+    text:"Tenaga kesehatan dapat menanyakan riwayat kesehatan anggota keluarga dari beberapa generasi. Informasi tersebut membantu melihat apakah terdapat kondisi tertentu yang muncul pada beberapa anggota keluarga.",
+    info:"Ilustrasi silsilah ini hanya contoh untuk belajar membaca riwayat keluarga. Garis dan simbol menunjukkan hubungan keluarga, bukan bukti bahwa suatu kondisi pasti diwariskan. Penilaian harus dilakukan oleh tenaga profesional."
+  },
+  fisik:{
+    title:"Pemeriksaan Fisik",
+    subtitle:"Mengamati kondisi tubuh",
+    visual:`<div class="center"><div style="font-size:85px">🩺</div><div style="font-size:28px">🧑‍⚕️</div></div>`,
+    text:"Tenaga kesehatan melakukan pemeriksaan fisik dengan mengamati tanda-tanda tertentu sesuai kebutuhan. Pemeriksaan dapat meliputi pengamatan kondisi tubuh, pengukuran, dan pemeriksaan klinis lainnya.",
+    info:"Pemeriksaan fisik membantu memperoleh informasi awal, tetapi tidak selalu cukup untuk memastikan suatu kondisi genetik. Hasilnya perlu dipadukan dengan pemeriksaan lain jika diperlukan."
+  },
+  darah:{
+    title:"Tes Darah",
+    subtitle:"Memeriksa komponen dalam darah",
+    visual:`<div class="center"><div style="font-size:75px">🩸</div><div style="font-size:35px">🧪</div></div>`,
+    text:"Tes darah dilakukan dengan mengambil sampel darah untuk memeriksa komponen tertentu, misalnya jumlah sel darah merah, kadar hemoglobin, atau pemeriksaan khusus lainnya.",
+    info:"Tes darah dapat membantu pemeriksaan kondisi seperti anemia dan talasemia. Namun, jenis pemeriksaan yang diperlukan bergantung pada kondisi yang sedang dievaluasi."
+  },
+  genetik:{
+    title:"Tes Genetik",
+    subtitle:"Menganalisis DNA atau kromosom",
+    visual:dnaHTML(),
+    text:"Tes genetik merupakan pemeriksaan yang menganalisis materi genetik, seperti DNA atau kromosom, untuk mencari perubahan tertentu yang berkaitan dengan suatu kondisi.",
+    info:"Tes genetik dilakukan berdasarkan indikasi dan perlu dijelaskan oleh tenaga profesional. Hasil pemeriksaan tidak boleh ditafsirkan sendiri tanpa memahami konteksnya."
+  }
+};
+
+function openDiagnosis(key){
+  const d=diagnosisData[key];
+  openModal(d.title,d.subtitle,d.text,d.info,d.visual);
+}
+
+/* GAME PASANGAN */
+const gameItems=[
+  {q:"Molekul penyimpan informasi genetik",a:["DNA","Hemoglobin","Sel darah"],c:0},
+  {q:"Bagian tertentu dari DNA",a:["Jaringan","Gen","Organ"],c:1},
+  {q:"Gangguan pembekuan darah",a:["Talasemia","Buta warna","Hemofilia"],c:2}
+];
+
+let gameIndex=0,gameScore=0;
+
+function renderMatching(){
+  const q=gameItems[gameIndex];
+
+  document.getElementById("matchingGame").innerHTML=`
+    <div class="question">
+      <h3>Pasangan ${gameIndex+1} dari ${gameItems.length}</h3>
+      <p>${q.q}</p>
+      ${q.a.map((a,i)=>`
+        <button class="answer" onclick="answerMatch(${i})">
+          ${String.fromCharCode(65+i)}. ${a}
+        </button>
+      `).join("")}
+      <div class="feedback" id="matchFeedback"></div>
+    </div>`;
+}
+
+function answerMatch(i){
+  const q=gameItems[gameIndex];
+  const f=document.getElementById("matchFeedback");
+
+  if(i===q.c){
+    gameScore++;
+    f.textContent="✓ Benar!";
+    f.style.color="#059669";
+    playSound(800);
+  }else{
+    f.textContent="Belum tepat. Jawaban: "+q.a[q.c];
+    f.style.color="#dc2626";
+    playSound(250);
+  }
+
+  setTimeout(()=>{
+    gameIndex++;
+
+    if(gameIndex<gameItems.length){
+      renderMatching();
+    }else{
+      document.getElementById("matchingGame").innerHTML=`
+        <div class="info-box">
+          <h2>Permainan selesai!</h2>
+          Jawaban benar: ${gameScore} dari ${gameItems.length}.
+        </div>`;
+    }
+  },1000);
+}
+
+renderMatching();
+
+/* EVALUASI */
+const quiz=[
+  {q:"Molekul yang menyimpan informasi genetik adalah...",a:["DNA","Hemoglobin","Membran sel","Sitoplasma"],c:0},
+  {q:"Bagian tertentu dari DNA disebut...",a:["Organ","Gen","Jaringan","Sel"],c:1},
+  {q:"Kromosom tersusun atas...",a:["Air dan lemak","DNA dan protein","Gula dan air","Vitamin"],c:1},
+  {q:"Hemofilia berkaitan dengan gangguan...",a:["Penglihatan","Pembekuan darah","Pencernaan","Pendengaran"],c:1},
+  {q:"Talasemia berkaitan dengan gangguan pembentukan...",a:["Hemoglobin","Insulin","Enzim pencernaan","Keratin"],c:0},
+  {q:"Sindrom Down umumnya berkaitan dengan...",a:["Tiga salinan kromosom 21","Tidak memiliki DNA","Kekurangan sel darah putih","Perubahan warna mata"],c:0},
+  {q:"Informasi genetik diwariskan melalui...",a:["Sel kelamin","Keringat","Rambut yang dipotong","Makanan"],c:0},
+  {q:"Tes yang menganalisis DNA disebut...",a:["Tes kebugaran","Tes genetik","Tes penglihatan","Tes pendengaran"],c:1},
+  {q:"Apakah semua perubahan DNA menyebabkan penyakit?",a:["Ya, semuanya","Tidak, dampaknya berbeda-beda","Selalu berbahaya","Tidak mungkin terjadi"],c:1},
+  {q:"Konseling genetik membantu keluarga untuk...",a:["Memahami informasi dan memperoleh dukungan","Menghindari semua penyakit","Menggantikan semua pemeriksaan","Menentukan nilai sekolah"],c:0}
+];
+
+const quizArea=document.getElementById("quizArea");
+
+quiz.forEach((q,i)=>{
+  const box=document.createElement("div");
+  box.className="question";
+  box.innerHTML=`<h3>${i+1}. ${q.q}</h3>`;
+
+  q.a.forEach((a,j)=>{
+    box.innerHTML+=`
+      <label class="answer">
+        <input type="radio" name="quiz${i}" value="${j}">
+        ${String.fromCharCode(65+j)}. ${a}
+      </label>`;
+  });
+
+  quizArea.appendChild(box);
+});
+
+/* IDENTITAS SISWA */
+let currentStudent=null;
+let quizSubmitted=false;
+
+function startStudentQuiz(){
+  const name=document.getElementById("studentName").value.trim();
+  const number=document.getElementById("studentNumber").value.trim();
+  const studentClass=document.getElementById("studentClass").value.trim();
+
+  if(!name||!number||!studentClass){
+    alert("Lengkapi nama, nomor absen, dan kelas terlebih dahulu.");
+    return;
+  }
+
+  if(Number(number)<1||Number(number)>60){
+    alert("Nomor absen harus antara 1 sampai 60.");
+    return;
+  }
+
+  currentStudent={name,number,studentClass};
+
+  document.getElementById("studentGreeting").textContent=
+    `Semangat mengerjakan, ${name} (${studentClass})! Periksa kembali jawabanmu sebelum dikumpulkan.`;
+
+  document.getElementById("studentIdentity").hidden=true;
+  document.getElementById("quizContent").hidden=false;
+
+  playSound(760);
+}
+
+let pendingStudentResult = null;
+
+function submitQuiz(){
+  if(!currentStudent){alert("Isi identitas terlebih dahulu.");return;}
+  if(quizSubmitted){return;}
+  let score=0,answered=0;
+  const answers=[];
+  quiz.forEach((q,i)=>{
+    const selected=document.querySelector(`input[name="quiz${i}"]:checked`);
+    if(selected){
+      answered++;
+      const isCorrect=Number(selected.value)===q.c;
+      if(isCorrect)score++;
+      answers.push({question:q.q,selected:q.a[Number(selected.value)],correctAnswer:q.a[q.c],isCorrect});
+    }
+  });
+  const result=document.getElementById("quizResult");
+  if(answered<quiz.length){
+    result.textContent=`Kamu baru menjawab ${answered} dari ${quiz.length} soal. Lengkapi semua soal terlebih dahulu.`;
+    playSound(260);return;
+  }
+  quizSubmitted=true;
+  const finalScore=score*10;
+  result.innerHTML=`<h2>Nilai: ${finalScore}/100</h2>Jawaban benar: ${score} dari ${quiz.length} soal.<p>${score>=8?"Hebat! Pemahamanmu sangat baik.":score>=6?"Bagus! Pelajari kembali beberapa bagian materi.":"Tetap semangat! Coba pelajari materi kembali."}</p><p><b>Terima kasih sudah menyelesaikan evaluasi, ${currentStudent.name}!</b></p><p id="saveStatus">Menyimpan hasil evaluasi...</p>`;
+  document.querySelectorAll('#quizArea input').forEach(el=>el.disabled=true);
+  document.getElementById("submitQuizButton").disabled=true;
+  document.getElementById("submitQuizButton").textContent="Evaluasi telah dikumpulkan ✓";
+  playFinishSound();
+  saveStudentResult({
+    ...currentStudent,
+    score:finalScore,
+    correct:score,
+    total:quiz.length,
+    answers,
+    submittedAt:new Date().toISOString()
+  });
+}
+
+/* PENYIMPANAN ONLINE: GOOGLE SHEETS VIA GOOGLE APPS SCRIPT */
+const GOOGLE_APPS_SCRIPT_URL = "TEMPEL_URL_WEB_APP_DI_SINI";
+const RESULTS_STORAGE_KEY = "jejakGenetika_hasilEvaluasi";
+let cachedTeacherResults = [];
+let pendingTeacherLogin = false;
+
+function getSavedResults(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(RESULTS_STORAGE_KEY) || "[]");
+    return Array.isArray(saved) ? saved : [];
+  }catch(error){ return []; }
+}
+
+function sendToGoogleAppsScript(action, fields={}){
+  if(!GOOGLE_APPS_SCRIPT_URL || GOOGLE_APPS_SCRIPT_URL.includes("TEMPEL_URL")){
+    alert("Koneksi Google Sheets belum dipasang. Ikuti langkah konfigurasi Apps Script terlebih dahulu.");
+    return false;
+  }
+  const form=document.createElement("form");
+  form.method="POST";
+  form.action=GOOGLE_APPS_SCRIPT_URL;
+  form.target="gasFrame";
+  form.style.display="none";
+  const values={action,...fields};
+  Object.entries(values).forEach(([key,value])=>{
+    const input=document.createElement("input");
+    input.type="hidden";input.name=key;
+    input.value=typeof value==="string"?value:JSON.stringify(value);
+    form.appendChild(input);
+  });
+  document.body.appendChild(form);
+  form.submit();
+  setTimeout(()=>form.remove(),5000);
+  return true;
+}
+
+window.addEventListener("message",function(event){
+  const data=event.data;
+  if(!data || data.source!=="jejak-genetika-gas") return;
+  if(data.type==="save-result"){
+    const status=document.getElementById("saveStatus");
+    if(!status)return;
+    if(data.ok){
+      status.textContent="✓ Hasil evaluasi berhasil dikirim dan tersimpan di Google Sheets.";
+      status.style.color="#047857";
+    }else{
+      status.textContent="⚠ Hasil belum berhasil dikirim. Periksa koneksi internet atau hubungi guru.";
+      status.style.color="#b45309";
+    }
+  }
+  if(data.type==="teacher-results"){
+    pendingTeacherLogin=false;
+    const feedback=document.getElementById("teacherLoginFeedback");
+    if(!data.ok){
+      feedback.textContent=data.message||"Kata sandi salah atau data belum dapat dimuat.";
+      playSound(250);return;
+    }
+    document.getElementById("teacherLoginBox").hidden=true;
+    document.getElementById("teacherDashboard").hidden=false;
+    feedback.textContent="";
+    cachedTeacherResults=(data.rows||[]).sort((a,b)=>new Date(b.submittedAt)-new Date(a.submittedAt));
+    renderTeacherResults(cachedTeacherResults);
+    playSound(850);
+  }
+});
+
+function saveStudentResult(data){
+  const status=document.getElementById("saveStatus");
+  try{
+    const results=getSavedResults();results.push(data);
+    localStorage.setItem(RESULTS_STORAGE_KEY,JSON.stringify(results));
+  }catch(error){console.warn("Penyimpanan lokal gagal",error);}
+  status.textContent="Sedang mengirim hasil ke Google Sheets...";
+  status.style.color="#b45309";
+  const sent=sendToGoogleAppsScript("save",{payload:JSON.stringify(data)});
+  if(!sent){status.textContent="Hasil dihitung, tetapi koneksi Google Sheets belum diatur.";}
+}
+
+function openTeacherLogin(){
+  document.getElementById("teacherOverlay").classList.add("show");
+  playSound(600);
+}
+function closeTeacherRoom(){document.getElementById("teacherOverlay").classList.remove("show");}
+function teacherOutsideClose(e){if(e.target.id==="teacherOverlay")closeTeacherRoom();}
+function teacherLogin(){
+  const feedback=document.getElementById("teacherLoginFeedback");
+  const password=document.getElementById("teacherPassword").value;
+  if(!password){feedback.textContent="Masukkan kata sandi guru.";return;}
+  if(pendingTeacherLogin)return;
+  if(!GOOGLE_APPS_SCRIPT_URL || GOOGLE_APPS_SCRIPT_URL.includes("TEMPEL_URL")){
+    feedback.textContent="Koneksi Google Sheets belum dipasang.";return;
+  }
+  pendingTeacherLogin=true;
+  feedback.textContent="Memeriksa kata sandi dan memuat data...";
+  const sent=sendToGoogleAppsScript("teacherRead",{password});
+  if(!sent){pendingTeacherLogin=false;feedback.textContent="Koneksi belum tersedia.";}
+}
+function loadTeacherResults(){
+  const feedback=document.getElementById("teacherLoginFeedback");
+  feedback.textContent="Memuat data terbaru dari Google Sheets...";
+  const password=document.getElementById("teacherPassword").value;
+  sendToGoogleAppsScript("teacherRead",{password});
+}
+function renderTeacherResults(rows){
+  const scores=rows.map(r=>Number(r.score)||0);
+  document.getElementById("totalSubmissions").textContent=rows.length;
+  document.getElementById("averageScore").textContent=rows.length?Math.round(scores.reduce((a,b)=>a+b,0)/rows.length):0;
+  document.getElementById("highestScore").textContent=rows.length?Math.max(...scores):0;
+  const table=document.getElementById("teacherResultsTable");
+  if(!rows.length){table.innerHTML="<p>Belum ada siswa yang mengumpulkan evaluasi.</p>";return;}
+  table.innerHTML=`<table class="teacher-table"><thead><tr><th>No.</th><th>Nama</th><th>Absen</th><th>Kelas</th><th>Nilai</th><th>Benar</th><th>Waktu pengumpulan</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${escapeHTML(r.name||"")}</td><td>${escapeHTML(String(r.number||""))}</td><td>${escapeHTML(r.studentClass||"")}</td><td><b>${Number(r.score)||0}</b></td><td>${Number(r.correct)||0}/${Number(r.total)||quiz.length}</td><td>${formatSubmittedAt(r.submittedAt)}</td></tr>`).join("")}</tbody></table>`;
+}
+function filterTeacherResults(){
+  const term=document.getElementById("teacherSearch").value.trim().toLowerCase();
+  renderTeacherResults(cachedTeacherResults.filter(r=>`${r.name||""} ${r.studentClass||""} ${r.number||""}`.toLowerCase().includes(term)));
+}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function formatSubmittedAt(value){
+  if(!value)return "-";
+  const d=new Date(value);
+  return isNaN(d)?"-":d.toLocaleString("id-ID");
+}
+function exportTeacherCSV(){
+  if(!cachedTeacherResults.length){alert("Belum ada data untuk diunduh.");return;}
+  const rows=[["Nama","Nomor Absen","Kelas","Nilai","Jawaban Benar","Total Soal","Waktu Pengumpulan"],...cachedTeacherResults.map(r=>[r.name,r.number,r.studentClass,r.score,r.correct,r.total,r.submittedAt])];
+  const csv="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+  const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="rekap-evaluasi-genetika.csv";a.click();URL.revokeObjectURL(url);
+}
+function teacherLogout(){
+  document.getElementById("teacherDashboard").hidden=true;
+  document.getElementById("teacherLoginBox").hidden=false;
+  document.getElementById("teacherPassword").value="";
+  document.getElementById("teacherLoginFeedback").textContent="Kamu sudah keluar dari Ruang Guru.";
+}
+
+function playFinishSound(){
+  if(!soundOn)return;
+  [660,880,1100].forEach((freq,i)=>setTimeout(()=>playSound(freq),i*110));
+}
+
+</script>
+</body>
+</html>
